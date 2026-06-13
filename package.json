@@ -14,7 +14,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint",
-    "version": "node scripts/version-bump.mjs"
+    "version": "node scripts/version-bump.mjs",
+    "dist": "node scripts/build-dist.mjs",
+    "dist:target": "node scripts/build-dist.mjs --target"
   },
   "keywords": [],
   "author": "Johnathan Ritzi",

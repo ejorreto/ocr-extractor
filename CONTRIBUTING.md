@@ -39,3 +39,19 @@ pnpm lint
 pnpm test
 pnpm test:e2e
 ```
+
+### Building a distribution package
+
+To create a clean production package for installation in another vault:
+
+```bash
+npm run dist
+```
+
+This creates a `dist/` directory with only the 3 runtime files (`main.js`, `manifest.json`, `styles.css`). To copy directly to a target vault:
+
+```bash
+npm run dist -- --target /path/to/vault/.obsidian/plugins/ocr-extractor
+```
+
+See `DISTRIBUTION.md` for full details.
