@@ -10,16 +10,30 @@ Following Obsidian's philosophy of storing data in an open, future-proof file fo
 
 ## Usage
 
-Click on the [ribbon](https://help.obsidian.md/ribbon) icon (or use the [command palette](https://help.obsidian.md/plugins/command-palette)) and select one of the two options:
+### Commands
 
-1. Extract text in active note
-2. Extract text in all notes (not available on mobile)
+Click on the [ribbon](https://help.obsidian.md/ribbon) icon (or use the [command palette](https://help.obsidian.md/plugins/command-palette)) and select one of the options:
 
-<img src="https://raw.githubusercontent.com/jritzi/ocr-extractor/main/images/ribbon.png" alt="Ribbon menu options" width="600" />
+1. **Extract embedded text in active note** — Extracts text already embedded in the PDF (local, no OCR)
+2. **OCR active note** — Extracts text using the configured OCR service
+3. **Extract text in folder** — Batch extraction for all notes in a selected folder (desktop only)
+4. **Extract text in all notes** — Batch extraction for all notes in the vault (desktop only)
 
-When extracting from all notes, you can see the progress in the [status bar](https://help.obsidian.md/status-bar), or click it and select "Cancel" to cancel the operation.
+You can also right-click on any note in the file explorer and select **"Extract embedded text in note"** or **"OCR note"**.
+
+When extracting from all notes or a folder, you can see the progress in the [status bar](https://help.obsidian.md/status-bar), or click it and select "Cancel" to cancel the operation.
 
 <img src="https://raw.githubusercontent.com/jritzi/ocr-extractor/main/images/status.png" alt="Status bar info" width="600" />
+
+### Privacy
+
+When you select **"Extract embedded text"**, the plugin will only use the text already embedded in the PDF. If the PDF has no embedded text (e.g., a scanned image), the file is **skipped** — it will **not** be silently sent to a remote OCR service. To force OCR on such files, use the explicit **"OCR"** command instead.
+
+## Settings
+
+### Use embedded PDF text
+
+When enabled, the **batch extraction** commands (folder and all notes) will prefer the embedded text already present in PDFs. PDFs without embedded text are **skipped** during batch operations. To force OCR on individual files, use the per-note "OCR" command or menu option.
 
 ## OCR services
 
