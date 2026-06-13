@@ -6,25 +6,66 @@ import { t } from "./i18n";
 const PLUGIN_ICON = "scan-text";
 
 export function registerActions(plugin: OcrExtractorPlugin) {
-  addExtractActiveNoteCommand(plugin);
+  addExtractEmbeddedTextActiveNoteCommand(plugin);
+  addOcrActiveNoteCommand(plugin);
+  addDeprecatedExtractCurrentNoteCommand(plugin);
   addExtractFolderCommand(plugin);
   addExtractAllNotesCommand(plugin);
   addCancelExtractionCommand(plugin);
 
-  addExtractNoteMenuItem(plugin);
+  addExtractNoteMenuItems(plugin);
   addExtractFolderMenuItem(plugin);
 
   addRibbonIcon(plugin);
 }
 
-function addExtractActiveNoteCommand(plugin: OcrExtractorPlugin) {
+function addExtractEmbeddedTextActiveNoteCommand(plugin: OcrExtractorPlugin) {
   plugin.addCommand({
-    id: "extract-current-note", // uses old name, but must be stable across versions
-    name: t("commands.extractActiveNote"),
+    id: "extract-embedded-text-active-note",
+    name: t("commands.extractEmbeddedTextActiveNote"),
     checkCallback: (checking: boolean) => {
       if (plugin.extractor.canProcessActiveFile()) {
         if (!checking) {
-          plugin.extractor.processActiveFile();
+          plugin.extractor.processActiveFile(true);
+        }
+
+        return true;
+      }
+
+      return false;
+    },
+  });
+}
+
+function addOcrActiveNoteCommand(plugin: OcrExtractorPlugin) {
+  plugin.addCommand({
+    id: "ocr-active-note",
+    name: t("commands.ocrActiveNote"),
+    checkCallback: (checking: boolean) => {
+      if (plugin.extractor.canProcessActiveFile()) {
+        if (!checking) {
+          plugin.extractor.processActiveFile(false);
+        }
+
+        return true;
+      }
+
+      return false;
+    },
+  });
+}
+
+// Deprecated alias for backward compatibility. This command ID was previously
+// the default "extract current note" action and may be bound to user hotkeys.
+// It maps to the OCR behavior to match the old default.
+function addDeprecatedExtractCurrentNoteCommand(plugin: OcrExtractorPlugin) {
+  plugin.addCommand({
+    id: "extract-current-note",
+    name: t("commands.ocrActiveNote"),
+    checkCallback: (checking: boolean) => {
+      if (plugin.extractor.canProcessActiveFile()) {
+        if (!checking) {
+          plugin.extractor.processActiveFile(false);
         }
 
         return true;
@@ -89,7 +130,7 @@ function addCancelExtractionCommand(plugin: OcrExtractorPlugin) {
   });
 }
 
-function addExtractNoteMenuItem(plugin: OcrExtractorPlugin) {
+function addExtractNoteMenuItems(plugin: OcrExtractorPlugin) {
   plugin.registerEvent(
     plugin.app.workspace.on("file-menu", (menu, file) => {
       if (!(file instanceof TFile) || !isMarkdown(file)) return;
@@ -97,9 +138,16 @@ function addExtractNoteMenuItem(plugin: OcrExtractorPlugin) {
 
       menu.addItem((item) =>
         item
-          .setTitle(t("commands.extractNote"))
+          .setTitle(t("commands.extractEmbeddedTextNote"))
           .setIcon(PLUGIN_ICON)
-          .onClick(() => plugin.extractor.processSingleFile(file)),
+          .onClick(() => plugin.extractor.processSingleFile(file, true)),
+      );
+
+      menu.addItem((item) =>
+        item
+          .setTitle(t("commands.ocrNote"))
+          .setIcon(PLUGIN_ICON)
+          .onClick(() => plugin.extractor.processSingleFile(file, false)),
       );
     }),
   );
@@ -131,9 +179,16 @@ function addRibbonIcon(plugin: OcrExtractorPlugin) {
 
     menu.addItem((item) =>
       item
-        .setTitle(t("commands.extractActiveNote"))
+        .setTitle(t("commands.extractEmbeddedTextActiveNote"))
         .setDisabled(!plugin.extractor.canProcessActiveFile())
-        .onClick(() => plugin.extractor.processActiveFile()),
+        .onClick(() => plugin.extractor.processActiveFile(true)),
+    );
+
+    menu.addItem((item) =>
+      item
+        .setTitle(t("commands.ocrActiveNote"))
+        .setDisabled(!plugin.extractor.canProcessActiveFile())
+        .onClick(() => plugin.extractor.processActiveFile(false)),
     );
 
     if (Platform.isDesktop) {

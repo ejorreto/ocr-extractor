@@ -4,8 +4,10 @@
     "title": "Extracted text"
   },
   "commands": {
-    "extractActiveNote": "Extract text in active note",
-    "extractNote": "Extract text in note",
+    "extractEmbeddedTextActiveNote": "Extract embedded text in active note",
+    "ocrActiveNote": "OCR active note",
+    "extractEmbeddedTextNote": "Extract embedded text in note",
+    "ocrNote": "OCR note",
     "extractFolder": "Extract text in folder",
     "extractAllNotes": "Extract text in all notes",
     "cancelExtraction": "Cancel extraction"
@@ -23,7 +25,7 @@
     "convertPdfs": "Convert PDFs to images",
     "convertPdfsDesc": "Convert PDF pages to PNG images before processing",
     "useEmbeddedText": "Use embedded PDF text",
-    "useEmbeddedTextDesc": "When a PDF already contains embedded text, use it instead of extracting with OCR",
+    "useEmbeddedTextDesc": "When a PDF already contains embedded text, use it instead of extracting with OCR. Used for batch extractions (folder / all notes). Per-note extractions use the explicit menu or command choice.",
     "autoExtractAttachments": "Auto-extract attachments",
     "autoExtractAttachmentsDesc": "Automatically extract text when a new attachment is added to a note"
   },

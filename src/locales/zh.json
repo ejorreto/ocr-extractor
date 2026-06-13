@@ -4,8 +4,10 @@
     "title": "提取的文本"
   },
   "commands": {
-    "extractActiveNote": "在活动笔记中提取文本",
-    "extractNote": "在笔记中提取文本",
+    "extractEmbeddedTextActiveNote": "在活动笔记中提取嵌入文本",
+    "ocrActiveNote": "在活动笔记中进行 OCR",
+    "extractEmbeddedTextNote": "在笔记中提取嵌入文本",
+    "ocrNote": "在笔记中进行 OCR",
     "extractFolder": "在文件夹中提取文本",
     "extractAllNotes": "在所有笔记中提取文本",
     "cancelExtraction": "取消提取"
@@ -23,7 +25,7 @@
     "convertPdfs": "PDF 转图片",
     "convertPdfsDesc": "在处理前将 PDF 页面转换为 PNG 图片",
     "useEmbeddedText": "使用嵌入的 PDF 文本",
-    "useEmbeddedTextDesc": "当 PDF 已包含嵌入文本时，使用该文本而非通过 OCR 提取",
+    "useEmbeddedTextDesc": "当 PDF 已包含嵌入文本时，使用该文本而非通过 OCR 提取。用于批量提取（文件夹 / 所有笔记）。单笔记提取使用菜单或命令中的显式选项。",
     "autoExtractAttachments": "自动提取附件",
     "autoExtractAttachmentsDesc": "当新附件添加到笔记时自动提取文本"
   },

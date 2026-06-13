@@ -4,8 +4,10 @@
     "title": "Texte extrait"
   },
   "commands": {
-    "extractActiveNote": "Extraire le texte dans la note active",
-    "extractNote": "Extraire le texte dans la note",
+    "extractEmbeddedTextActiveNote": "Extraire le texte intégré dans la note active",
+    "ocrActiveNote": "OCR dans la note active",
+    "extractEmbeddedTextNote": "Extraire le texte intégré dans la note",
+    "ocrNote": "OCR dans la note",
     "extractFolder": "Extraire le texte dans le dossier",
     "extractAllNotes": "Extraire le texte dans toutes les notes",
     "cancelExtraction": "Annuler l'extraction"
@@ -23,7 +25,7 @@
     "convertPdfs": "Convertir les PDF en images",
     "convertPdfsDesc": "Convertir les pages PDF en images PNG avant le traitement",
     "useEmbeddedText": "Utiliser le texte intégré du fichier PDF",
-    "useEmbeddedTextDesc": "Lorsqu'un PDF contient déjà du texte intégré, utilisez-le au lieu de l'extraire avec l'OCR",
+    "useEmbeddedTextDesc": "Lorsqu'un PDF contient déjà du texte intégré, utilisez-le au lieu de l'extraire avec l'OCR. Utilisé pour les extractions par lots (dossier / toutes les notes). Les extractions par note utilisent le choix explicite du menu ou de la commande.",
     "autoExtractAttachments": "Extraction automatique des pièces jointes",
     "autoExtractAttachmentsDesc": "Extraire automatiquement le texte lorsqu’une nouvelle pièce jointe est ajoutée à une note"
   },
