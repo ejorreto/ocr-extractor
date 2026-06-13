@@ -76,7 +76,8 @@
     "testNoOutput": "命令执行成功，但未生成输出文件",
     "testOutputMismatch": "命令执行成功，但输出 (\"{{actual}}\") 与预期 (\"{{expected}}\") 不符。",
     "testFailed": "测试失败：{{message}}",
-    "testFailedUnexpected": "测试失败：发生意外错误"
+    "testFailedUnexpected": "测试失败：发生意外错误",
+    "noEmbeddedText": "PDF 没有嵌入文本，已跳过（使用 OCR 命令强制提取）"
   },
   "errors": {
     "unauthorized": "未授权，请检查您的 API 密钥",

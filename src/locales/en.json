@@ -76,7 +76,8 @@
     "testNoOutput": "Command succeeded but no output file produced",
     "testOutputMismatch": "Command succeeded but output (\"{{actual}}\") does not match expected (\"{{expected}}\").",
     "testFailed": "Test failed: {{message}}",
-    "testFailedUnexpected": "Test failed: Unexpected error"
+    "testFailedUnexpected": "Test failed: Unexpected error",
+    "noEmbeddedText": "PDF has no embedded text, skipped (use OCR command to force extraction)"
   },
   "errors": {
     "unauthorized": "Unauthorized, check your API key",

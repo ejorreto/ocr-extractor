@@ -75,8 +75,9 @@
     "testSucceeded": "Test effectué avec succès",
     "testNoOutput": "La commande a été exécutée avec succès, mais aucun fichier de sortie n’a été produit",
     "testOutputMismatch": "La commande a été exécutée avec succès, mais la sortie (« {{actual}} ») ne correspond pas à la sortie attendue (« {{expected}} »).",
-    "testFailed": "Le test a échoué : {{message}}",
-    "testFailedUnexpected": "Le test a échoué : erreur inattendue"
+    "testFailed": "Le test a échoué : {{message}}",
+    "testFailedUnexpected": "Le test a échoué : erreur inattendue",
+    "noEmbeddedText": "Le PDF ne contient pas de texte intégré, ignoré (utilisez la commande OCR pour forcer l'extraction)"
   },
   "errors": {
     "unauthorized": "Action non autorisée, vérifiez votre clé API",

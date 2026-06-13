@@ -76,7 +76,7 @@ describe("ocr-service.ts", () => {
       expect(result).toBe("embedded text");
     });
 
-    it("falls through to extractPages when override is true but no embedded text", async () => {
+    it("skips file when override is true but no embedded text found", async () => {
       vi.mocked(fileTypeFromBuffer).mockResolvedValue({
         mime: "application/pdf",
       } as Awaited<ReturnType<typeof fileTypeFromBuffer>>);
@@ -92,8 +92,8 @@ describe("ocr-service.ts", () => {
       );
 
       expect(getPdfTextContent).toHaveBeenCalledOnce();
-      expect(service.extractPagesMock).toHaveBeenCalledOnce();
-      expect(result).toBe("ocr text");
+      expect(service.extractPagesMock).not.toHaveBeenCalled();
+      expect(result).toBeNull();
     });
 
     it("skips getPdfTextContent when override is false on a PDF", async () => {

@@ -5,6 +5,7 @@ import { PluginSettings } from "../settings";
 import { warnSkipped } from "../utils/logging";
 import { getPdfTextContent, isPdf } from "../utils/pdf";
 import { raceAbort } from "../utils/async";
+import { t } from "../i18n";
 
 /**
  * Errors with a message intended to be shown directly to the user (as opposed
@@ -54,6 +55,11 @@ export abstract class OcrService {
       if (pages === null) return null;
       const result = this.joinPages(pages);
       if (result) return result;
+
+      // PDF has no embedded text - skip it instead of silently falling back
+      // to OCR, which would send the file to a remote server without consent.
+      warnSkipped(filename, t("notices.noEmbeddedText"));
+      return null;
     }
 
     const pages = await raceAbort(

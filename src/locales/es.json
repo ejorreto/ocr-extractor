@@ -76,7 +76,8 @@
     "testNoOutput": "El comando se ejecutó correctamente, pero no se generó ningún archivo de salida",
     "testOutputMismatch": "El comando se ejecutó correctamente, pero la salida («{{actual}}») no coincide con lo esperado («{{expected}}»).",
     "testFailed": "Prueba fallida: {{message}}",
-    "testFailedUnexpected": "Prueba fallida: error inesperado"
+    "testFailedUnexpected": "Prueba fallida: error inesperado",
+    "noEmbeddedText": "El PDF no tiene texto incrustado, omitido (usa el comando OCR para forzar la extracción)"
   },
   "errors": {
     "unauthorized": "No autorizado, verifica tu clave API",
