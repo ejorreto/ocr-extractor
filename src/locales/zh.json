@@ -25,7 +25,7 @@
     "convertPdfs": "PDF 转图片",
     "convertPdfsDesc": "在处理前将 PDF 页面转换为 PNG 图片",
     "useEmbeddedText": "使用嵌入的 PDF 文本",
-    "useEmbeddedTextDesc": "当 PDF 已包含嵌入文本时，使用该文本而非通过 OCR 提取。用于批量提取（文件夹 / 所有笔记）。单笔记提取使用菜单或命令中的显式选项。",
+    "useEmbeddedTextDesc": "启用后，包含嵌入文本的 PDF 将本地提取，无需 OCR。不含嵌入文本的 PDF 在批量操作中将跳过。使用显式 OCR 命令或菜单为单个笔记强制远程 OCR 提取。",
     "autoExtractAttachments": "自动提取附件",
     "autoExtractAttachmentsDesc": "当新附件添加到笔记时自动提取文本"
   },

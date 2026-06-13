@@ -25,7 +25,7 @@
     "convertPdfs": "Convert PDFs to images",
     "convertPdfsDesc": "Convert PDF pages to PNG images before processing",
     "useEmbeddedText": "Use embedded PDF text",
-    "useEmbeddedTextDesc": "When a PDF already contains embedded text, use it instead of extracting with OCR. Used for batch extractions (folder / all notes). Per-note extractions use the explicit menu or command choice.",
+    "useEmbeddedTextDesc": "When enabled, PDFs with embedded text are extracted locally without OCR. PDFs without embedded text are skipped in batch operations. Use the explicit OCR command or menu to force remote OCR extraction for individual notes.",
     "autoExtractAttachments": "Auto-extract attachments",
     "autoExtractAttachmentsDesc": "Automatically extract text when a new attachment is added to a note"
   },

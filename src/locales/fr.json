@@ -25,7 +25,7 @@
     "convertPdfs": "Convertir les PDF en images",
     "convertPdfsDesc": "Convertir les pages PDF en images PNG avant le traitement",
     "useEmbeddedText": "Utiliser le texte intégré du fichier PDF",
-    "useEmbeddedTextDesc": "Lorsqu'un PDF contient déjà du texte intégré, utilisez-le au lieu de l'extraire avec l'OCR. Utilisé pour les extractions par lots (dossier / toutes les notes). Les extractions par note utilisent le choix explicite du menu ou de la commande.",
+    "useEmbeddedTextDesc": "Lorsqu'activé, les PDF contenant du texte intégré sont extraits localement sans OCR. Les PDF sans texte intégré sont ignorés lors des opérations par lots. Utilisez la commande ou le menu OCR explicite pour forcer l'extraction distante par OCR pour des notes individuelles.",
     "autoExtractAttachments": "Extraction automatique des pièces jointes",
     "autoExtractAttachmentsDesc": "Extraire automatiquement le texte lorsqu’une nouvelle pièce jointe est ajoutée à une note"
   },
