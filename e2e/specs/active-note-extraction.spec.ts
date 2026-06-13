@@ -3,7 +3,7 @@ import { clickModalButton, openNote, seedNote } from "../helpers/obsidian";
 import {
   expectCallout,
   expectNoCallout,
-  extractActiveNote,
+  ocrActiveNote,
 } from "../helpers/plugin";
 
 test("successful extraction", async ({ page }) => {
@@ -11,7 +11,7 @@ test("successful extraction", async ({ page }) => {
     content: "![[attachments/sample.pdf]]",
   });
   await openNote(page, "Extraction test");
-  await extractActiveNote(page);
+  await ocrActiveNote(page);
 
   await expectCallout(page, MOCK_OCR_OUTPUT);
 });
@@ -21,7 +21,7 @@ test("warning about skipped attachments", async ({ page }) => {
     content: "![[attachments/sample.pdf]]\n![[attachments/missing.pdf]]",
   });
   await openNote(page, "Warning test");
-  await extractActiveNote(page);
+  await ocrActiveNote(page);
 
   const modal = page.locator(".modal");
   await expect(
@@ -44,7 +44,7 @@ test.describe("loading and cancellation", () => {
       content: "![[attachments/sample.pdf]]",
     });
     await openNote(page, "Extraction test");
-    await extractActiveNote(page);
+    await ocrActiveNote(page);
 
     const modal = page.locator(".modal");
     await expect(
@@ -69,7 +69,7 @@ test.describe("error handling", () => {
       content: "![[attachments/sample.pdf]]",
     });
     await openNote(page, "Extraction test");
-    await extractActiveNote(page);
+    await ocrActiveNote(page);
 
     const modal = page.locator(".modal");
     await expect(

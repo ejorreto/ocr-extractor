@@ -1,8 +1,12 @@
 import { expect, Page } from "@playwright/test";
 import { clickModalButton, runCommand } from "./obsidian";
 
-export async function extractActiveNote(page: Page) {
-  await runCommand(page, "OCR Extractor: Extract text in active note");
+export async function extractEmbeddedTextActiveNote(page: Page) {
+  await runCommand(page, "OCR Extractor: Extract embedded text in active note");
+}
+
+export async function ocrActiveNote(page: Page) {
+  await runCommand(page, "OCR Extractor: OCR active note");
 }
 
 export async function extractFolder(page: Page, folderName: string) {
