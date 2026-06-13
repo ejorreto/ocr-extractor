@@ -49,20 +49,20 @@ export class TextExtractor {
     return !!view?.file && this.canProcessSingleFile();
   }
 
-  processActiveFile() {
+  processActiveFile(useEmbeddedTextOverride?: boolean) {
     assert(this.canProcessActiveFile(), "Command disabled when can't process");
 
     const view = this.app.workspace.getActiveViewOfType(MarkdownView)!;
-    this.processSingleFile(view.file!);
+    this.processSingleFile(view.file!, useEmbeddedTextOverride);
   }
 
   canProcessSingleFile() {
     return this.plugin.statusManager.isIdle();
   }
 
-  processSingleFile(file: TFile) {
+  processSingleFile(file: TFile, useEmbeddedTextOverride?: boolean) {
     assert(this.canProcessSingleFile(), "Callers check before processing");
-    this.startExtractingFile(file);
+    this.startExtractingFile(file, useEmbeddedTextOverride);
   }
 
   canProcessMultipleFiles() {
@@ -100,9 +100,9 @@ export class TextExtractor {
     return this.service.terminate();
   }
 
-  private startExtractingFile(file: TFile) {
+  private startExtractingFile(file: TFile, useEmbeddedTextOverride?: boolean) {
     this.plugin.statusManager.setProcessingSingleNote();
-    void this.runExtraction([file]);
+    void this.runExtraction([file], useEmbeddedTextOverride);
   }
 
   private startExtractingFiles(files: TFile[]) {
@@ -111,7 +111,10 @@ export class TextExtractor {
     void this.runExtraction(files);
   }
 
-  private async runExtraction(files: TFile[]) {
+  private async runExtraction(
+    files: TFile[],
+    useEmbeddedTextOverride?: boolean,
+  ) {
     if (this.usingMobileServiceFallback) {
       showNotice(
         t("notices.mobileServiceFallback", { pluginName: t("pluginName") }),
@@ -133,7 +136,12 @@ export class TextExtractor {
         const content = await this.app.vault.cachedRead(file);
         const embeds = this.getEmbeds(file);
         const { embedsToMarkdown, skippedEmbeds, extractedCount } =
-          await this.extractTextFromEmbeds(file, content, embeds);
+          await this.extractTextFromEmbeds(
+            file,
+            content,
+            embeds,
+            useEmbeddedTextOverride,
+          );
         allSkippedEmbeds.push(...skippedEmbeds);
         totalExtracted += extractedCount;
         await this.insertCallouts(embedsToMarkdown, content, file, embeds);
@@ -160,6 +168,7 @@ export class TextExtractor {
     noteFile: TFile,
     fileContent: string,
     embeds: EmbedCache[],
+    useEmbeddedTextOverride?: boolean,
   ) {
     const embedsToProcess = embeds.filter(
       (embed) => !this.alreadyProcessed(embed, fileContent),
@@ -189,6 +198,7 @@ export class TextExtractor {
           data,
           embedFile.name,
           this.plugin.statusManager.getSignal(),
+          useEmbeddedTextOverride,
         );
         if (markdown === null) {
           skippedEmbeds.push(embed);

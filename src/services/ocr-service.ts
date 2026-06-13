@@ -32,7 +32,12 @@ export abstract class OcrService {
    * Main entry point called by the plugin to extract text. Subclasses should
    * not override this (they should implement `extractPages()` instead).
    */
-  async processOcr(data: Uint8Array, filename: string, signal: AbortSignal) {
+  async processOcr(
+    data: Uint8Array,
+    filename: string,
+    signal: AbortSignal,
+    useEmbeddedTextOverride?: boolean,
+  ) {
     const fileType = await fileTypeFromBuffer(data);
     const mimeType = fileType?.mime;
 
@@ -41,7 +46,10 @@ export abstract class OcrService {
       return null;
     }
 
-    if (isPdf(mimeType) && this.settings.useEmbeddedText) {
+    const useEmbeddedText =
+      useEmbeddedTextOverride ?? this.settings.useEmbeddedText;
+
+    if (isPdf(mimeType) && useEmbeddedText) {
       const pages = await raceAbort(getPdfTextContent(data), signal);
       if (pages === null) return null;
       const result = this.joinPages(pages);
